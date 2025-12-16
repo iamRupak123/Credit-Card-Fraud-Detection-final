@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Fraud Checker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+</head>
+<body>
+  <!-- 🌐 Navbar -->
+ <nav class="navbar">
+  <div class="nav-content">
+    <div class="logo">
+      <i class="fa-solid fa-shield-halved"></i> <b>FraudGuard AI</b>
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="{{ url_for('about') }}"><i class="fa-solid fa-envelope"></i> About</a>
+      <a href="{{ url_for('contact') }}">
+        <i class="fa-solid fa-contact"></i> Contact
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- 🧾 Main Content -->
+  <main class="container">
+    <header class="header">
+      <h1>Credit Card Fraud Checker</h1>
+      <p>Enter the transaction details below and click <strong>Check Fraud</strong> to predict the result.</p>
+    </header>
+
+    <section class="card">
+      <form class="form-grid" action="/predict" method="POST">
+
+        <div class="form-group">
+          <label>Credit Card Number</label>
+          <input type="number" name="cc_num" placeholder="1111111111111111" required>
+        </div>
+
+        <div class="form-group">
+          <label>Transaction Amount</label>
+          <input type="number" name="amt" step="0.01" placeholder="250.00" required>
+        </div>
+
+        <div class="form-group">
+          <label>City Population</label>
+          <input type="number" name="city_pop" placeholder="50000" required>
+        </div>
+
+        <div class="form-group">
+          <label>Transaction Hour (0–23)</label>
+          <input type="number" name="trans_hour" min="0" max="23" placeholder="14" required>
+        </div>
+
+        <div class="form-group">
+          <label>Day of Week</label>
+          <select name="trans_day_of_week" required>
+            <option value="">--Select transaction day---</option>
+            <option value="0">Sunday</option>
+            <option value="1">Monday</option>
+            <option value="2">Tuesday</option>
+            <option value="3">Wednesday</option>
+            <option value="4">Thursday</option>
+            <option value="5">Friday</option>
+            <option value="6">Saturday</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Time Since Last Transaction (sec)</label>
+          <input type="number" name="time_diff" min="0" placeholder="120" required>
+        </div>
+
+        <div class="form-group">
+          <label>Distance (km)</label>
+          <input type="number" name="distance_km" step="0.01" placeholder="2" required>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" required>
+            <option value="">--Select one of these values---</option>
+            <option value="shopping_pos">Shopping POS</option>
+            <option value="travel">Travel</option>
+            <option value="gas_transport">Gas/Transport</option>
+            <option value="food_dining">Food/Dining</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <select name="gender" required>
+            <option value="">--Select one of these values---</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>State</label>
+          <input type="text" name="state" maxlength="2" placeholder="NY" required>
+        </div>
+
+         
+
+        <div class="buttons">
+          <button type="submit" class="btn secondary">🔍 Check Fraud</button>
+          <button type="reset" class="btn secondary">♻️ Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- 🔻 Footer -->
+  <footer class="footer">
+    © 2025 <span>FraudShield</span> — All rights reserved.
+  </footer>
+ 
+</body>
+</html>

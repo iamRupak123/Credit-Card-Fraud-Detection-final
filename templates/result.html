@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fraud Detection Result | FraudGuard AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="logo">
+        💳 <span>FraudGuard <b>AI</b></span>
+      </div>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}"><i class="fa-solid fa-house"></i>  Home</a>
+        <a href="{{ url_for('contact')}}"> Contact</a>
+        <a href="{{ url_for('about')}}"> About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <main class="container">
+    <header class="header">
+      <h1>🔍 Fraud Detection Result</h1>
+      <p>Below are the transaction details and the model’s prediction.</p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title">Transaction Details</h2>
+
+      <div class="details-grid">
+        {% for key, value in data.items() %}
+          <div class="detail-item">
+            <strong>{{ key }}</strong>: {{ value }}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">Prediction Result</h2>
+
+      {% if "FRAUD" in result %}
+        <div class="prediction-box fraud">
+          🚨 {{ result }}
+        </div>
+      {% else %}
+        <div class="prediction-box safe">
+          ✅ {{ result }}
+        </div>
+      {% endif %}
+
+      <div class="buttons">
+        <a href="{{ url_for('home') }}" class="btn secondary">🔙 Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>© 2025 <span>FraudGuard AI</span> — Secure Transactions. Smart Detection.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | FraudGuard AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+  <style>
+    /* === GLOBAL THEME === */
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.6);
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text: #e2e8f0;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(30, 41, 59, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .navbar .logo {
+      font-size: 1.4rem;
+      color: var(--accent);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .navbar .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #cbd5e1;
+      transition: 0.3s;
+    }
+    .navbar .nav-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.15), transparent 70%);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+    }
+
+    /* === CONTACT SECTION === */
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    /* === CONTACT FORM === */
+    .contact-form {
+      flex: 1 1 400px;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(56,189,248,0.2);
+      transition: all 0.3s ease;
+    }
+    .contact-form h2 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 6px var(--accent);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contact-form input, 
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      background: rgba(56,189,248,0.1);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .contact-form button {
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 0 15px var(--accent-hover);
+    }
+
+    /* === CONTACT DETAILS CARD === */
+    .contact-details {
+      flex: 1 1 300px;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(56,189,248,0.2);
+    }
+    .contact-details h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contact-details p {
+      margin: 0.8rem 0;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .contact-details a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-details a:hover {
+      color: var(--accent-hover);
+      text-shadow: 0 0 5px var(--accent);
+    }
+
+    /* === FOOTER === */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      background: rgba(30,41,59,0.9);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-shield-halved"></i> FraudGuard AI
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="{{ url_for('contact') }}"><i class="fa-solid fa-envelope"></i> Contact</a>
+      <a href="{{ url_for('about') }}"><i class="fa-solid fa-circle-info"></i> About</a>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero">
+    <h1><i class="fa-solid fa-envelope"></i> Contact Us</h1>
+    <p>We are here to help! Send us your queries or feedback and our team will respond promptly.</p>
+  </section>
+
+  <!-- ===== Contact Form & Details ===== -->
+  <section class="contact-container">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h2><i class="fa-solid fa-paper-plane"></i> Send a Message</h2>
+      <form action="{{ url_for('contact') }}" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="text" name="subject" placeholder="Subject" required />
+        <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="contact-details">
+      <h3><i class="fa-solid fa-info-circle"></i> Contact Info</h3>
+      <p><strong>Email:</strong> <a href="mailto:support@fraudguardai.com">support@fraudguardai.com</a></p>
+      <p><strong>Phone:</strong> +91 9876543210</p>
+      <p><strong>Address:</strong> 123 AI Street, Tech City, India</p>
+      <p><strong>Support:</strong> Live chat available on dashboard</p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>© 2025 <span>FraudGuard AI</span> — Secure Transactions. Smart Detection.</p>
+  </footer>
+</body>
+</html>
